@@ -1,7 +1,7 @@
 /* Taschenrechner unter den Rechenaufgaben (Rechentrainer, 9-Line-Trainer).
    LP.calcHtml(target) liefert das Feld; target ist die ID des Antwortfelds (oder 'nl' für das zuletzt benutzte Feld im 9-Line-Trainer).
    Rechnet ohne eval: + − × ÷, Klammern, Potenz, √, x², Prozent wie am Taschenrechner (300 + 10 % = 330), Ans = letztes Ergebnis.
-   Dezimalkomma oder -punkt. Der Zustand bleibt beim Neuaufbau der Seite erhalten. */
+   Dezimalkomma oder -punkt. Der Zustand bleibt beim Neuaufbau der Seite erhalten; bei einer neuen Aufgabe leert LP.calcReset() den Rechner. */
 (function () {
   'use strict';
   var LP = window.LP;
@@ -190,5 +190,7 @@
   document.addEventListener('focusin', function (e) {
     if (e.target.matches && e.target.matches('[data-nl]')) st.lastField = e.target;
   });
+  /* Neue Aufgabe: Rechnung, Ergebnis und Ans löschen (aufgerufen beim Wechsel zur nächsten Aufgabe bzw. Lage) */
+  LP.calcReset = function () { st.expr = ''; st.last = null; st.ans = null; };
   LP._calc = { evaluate: evaluate, fmt: fmt, state: st }; // für Tests
 })();

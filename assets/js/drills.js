@@ -194,6 +194,7 @@
     nl.idx = i;
     nl.sc = i >= 0 && list[i] ? list[i] : genNineLine();
     nl.checked = false; nl.vals = {}; nl.rb = {}; nl.rbChecked = false;
+    if (LP.calcReset) LP.calcReset();
   }
 
   V.neunline = function () {
@@ -537,6 +538,7 @@
     rc.task.ref = g.ref || g.id;
     rc.task.choice = !!g.choice;
     rc.val = ''; rc.picked = null; rc.checked = false;
+    if (LP.calcReset) LP.calcReset();
   }
   V.rechnen = function () {
     if (!rc.task) rcNew();
